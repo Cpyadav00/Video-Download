@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>YouTube Video Downloader</title>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+<div id="Content">
+  <div id="HeaderRow">
+    <h1>YouTube Video/Playlist Downloader</h1>
+    <div id="ToggleGroup">
+      <button type="button" id="showVideoBtn" class="toggle-button active">Single Video</button>
+      <button type="button" id="showPlaylistBtn" class="toggle-button">Playlist</button>
+    </div>
+  </div>
+
+  <form id="videoForm" style="margin-top: 20px;">
+    <h2>Download Single Video</h2>
+    <label for="videoUrl">Enter YouTube Video URL:</label>
+    <input type="text" id="videoUrl" name="videoUrl" />
+
+    <label for="videoFormat">Format:</label>
+    <select id="videoFormat" name="videoFormat" onchange="updateQualityOptions()">
+      <option value="video">Video (MP4)</option>
+      <option value="audio">Audio (MP3)</option>
+    </select>
+    
+    <label for="videoQuality" id="qualityLabel">Quality:</label>
+    <select id="videoQuality" name="videoQuality">
+      <option value="4320">8K UHD (4320p)</option>
+      <option value="2160">4K UHD (2160p)</option>
+      <option value="1440">2K QHD (1440p)</option>
+      <option value="1080">Full HD (1080p)</option>
+      <option value="720">HD (720p)</option>
+      <option value="480">480p</option>
+      <option value="360">360p</option>
+      <option value="320">320kbps (Best Audio)</option>
+      <option value="160">160kbps (Audio)</option>
+      <option value="128">128kbps (Audio)</option>
+    </select>
+
+    <button type="submit" id="downloadVideoBtn" disabled>Download Video</button>
+  </form>
+
+  <form id="playlistForm" style="margin-top: 20px; display: none;">
+    <h2>Download Playlist</h2>
+    <label for="playlistUrl">Enter YouTube Playlist URL:</label>
+    <input type="text" id="playlistUrl" name="playlistUrl" />
+
+    <label for="playlistFormat">Format:</label>
+    <select id="playlistFormat" name="playlistFormat" onchange="updatePlaylistQualityOptions()">
+      <option value="video">Video (MP4)</option>
+      <option value="audio">Audio (MP3)</option>
+    </select>
+    
+    <label for="playlistQuality" id="playlistQualityLabel">Quality:</label>
+    <select id="playlistQuality" name="playlistQuality">
+      <option value="4320">8K UHD (4320p)</option>
+      <option value="2160">4K UHD (2160p)</option>
+      <option value="1440">2K QHD (1440p)</option>
+      <option value="1080">Full HD (1080p)</option>
+      <option value="720">HD (720p)</option>
+      <option value="480">480p</option>
+      <option value="360">360p</option>
+      <option value="320">320kbps (Best Audio)</option>
+      <option value="160">160kbps (Audio)</option>
+      <option value="128">128kbps (Audio)</option>
+    </select>
+
+    <button type="submit" id="downloadPlaylistBtn" disabled>Download Playlist</button>
+  </form>
+
+  <div id="result" style="margin-top: 20px;"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
